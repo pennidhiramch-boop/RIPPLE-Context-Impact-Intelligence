@@ -1,0 +1,29 @@
+
+modules:
+  jira:issuePanel:
+    - key: ripple-context-impact-panel
+      resource: main
+      resolver:
+        function: resolver
+      viewportSize: medium
+      title: RIPPLE
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+
+  function:
+    - key: resolver
+      handler: index.handler
+
+resources:
+  - key: main
+    path: static/hello-world/build
+
+permissions:
+  scopes:
+    - read:jira-work
+
+app:
+  runtime:
+    name: nodejs26.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/28c1b88f-d85e-488c-925b-e87453f843e0
