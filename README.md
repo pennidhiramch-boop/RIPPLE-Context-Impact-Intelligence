@@ -1,155 +1,157 @@
 # 🌊 RIPPLE — Context Impact Intelligence
 
-<p align="center">
-  <strong>See the signals. Understand the impact. Take action.</strong>
-</p>
+**See the signals. Understand the impact. Take action.**
 
-<p align="center">
-  A Jira-integrated application that transforms issue context into actionable risk signals.
-</p>
+RIPPLE is a Jira-integrated application designed to help software teams identify potential issue-level risks through contextual signals and recommended actions.
 
-<p align="center">
-  Built with Atlassian Forge | Jira Cloud | React | JavaScript
-</p>
+It analyzes available Jira issue information to highlight concerns such as high-priority issues, missing ownership, and unresolved work.
 
 ---
 
 ## Overview
 
-RIPPLE is a context intelligence application built on Atlassian Forge and integrated directly into Jira Cloud.
+Software teams manage multiple tasks, priorities, and responsibilities through project management platforms like Jira. However, important warning signs can sometimes get overlooked among everyday issues.
 
-Software teams manage multiple issues, priorities, responsibilities, and deadlines. Important warning signs can sometimes get overlooked within individual tasks.
+A high-priority issue without an assigned owner or work that remains unresolved may require additional attention.
 
-RIPPLE aims to make these indicators more visible by evaluating available Jira issue information and presenting potential risks with recommended actions.
+RIPPLE aims to make these indicators easier to identify by transforming available Jira issue information into clear signals and actionable recommendations.
 
-Through its dedicated **Signal Lab** interface, RIPPLE helps teams identify:
-
-- High-priority issues.
-- Missing issue ownership.
-- Unresolved work.
-- Potential areas requiring attention.
-
-The objective is to make Jira issue information easier to interpret and act upon.
-
----
+Its central interface, **The Signal Lab**, brings issue context, detected signals, and suggested actions together directly inside Jira.
 
 ## The Problem
 
-Jira provides teams with powerful issue tracking capabilities, but identifying important warning signs across individual issue fields can require additional manual attention.
+Teams often face challenges such as:
 
-Some common situations include:
-
-- High-priority issues that need attention.
-- Issues without assigned owners.
-- Tasks that remain unresolved.
-- Important issue details scattered across different fields.
-
-These situations can make it harder for teams to recognize what needs attention first.
+- High-priority issues that require attention.
+- Tasks without assigned owners.
+- Issues that remain unresolved.
+- Important information scattered across issue fields.
+- Difficulty identifying which issues need attention first.
 
 ## Our Solution
 
 RIPPLE introduces an issue-level intelligence layer within Jira.
 
-It retrieves available issue information, evaluates selected fields using heuristic rules, and displays detected signals alongside suggested actions.
+It retrieves available issue information, evaluates relevant fields using heuristic rules, and presents potential warning signs alongside recommended actions.
 
-Rather than simply presenting issue details, RIPPLE organizes relevant indicators into a focused visual interface.
-
----
-
-## Features
-
-| Feature | Description |
-|---|---|
-| Priority Detection | Identifies High and Highest priority issues. |
-| Ownership Detection | Highlights issues without an assignee. |
-| Resolution Detection | Identifies unresolved issues. |
-| Risk Signals | Organizes detected indicators into a clear interface. |
-| Recommended Actions | Displays suggested next steps based on detected signals. |
-| Jira Integration | Makes insights accessible directly inside Jira. |
-| Signal Lab | Provides a dedicated dark-themed analysis interface. |
+Instead of manually checking individual issue fields, users can review the information through one focused interface.
 
 ---
 
-## The Signal Lab
+## Key Features
 
-The Signal Lab is the central interface of RIPPLE.
+### 1. Priority Intelligence
+Identifies high-priority issues that may require immediate attention.
 
-It brings issue context, detected signals, and recommended actions together in one place.
+### 2. Ownership Intelligence
+Detects issues that do not have an assigned user and highlights potential ownership gaps.
 
-Its visual design uses a dark interface with distinctive accent colors and clearly separated information sections.
+### 3. Resolution Intelligence
+Identifies unresolved issues that may need further review.
 
-The interface is designed to make important issue indicators easy to recognize.
+### 4. Action Recommendations
+Provides suggested next steps based on the detected indicators.
+
+### 5. Jira Integration
+Works directly inside Jira through a dedicated issue panel.
+
+### 6. Signal Lab Interface
+Presents issue context, detected signals, and recommendations through a distinctive dark-themed interface.
 
 ---
 
 ## Application Workflow
 
+RIPPLE follows a simple process to convert Jira issue information into useful signals.
+
 ```mermaid
 flowchart TD
-    A([Start]) --> B[Open Jira Project]
-    B --> C[Select Jira Issue]
-    C --> D[Open RIPPLE Issue Panel]
-    D --> E[Retrieve Issue Information]
-    E --> F[Evaluate Available Fields]
-    F --> G{Analyze Issue Context}
-    G --> H[Check Priority]
-    G --> I[Check Assignee]
-    G --> J[Check Resolution]
-    H --> K[Identify Signals]
-    I --> K
-    J --> K
-    K --> L[Prepare Recommended Actions]
-    L --> M[Display in Signal Lab]
-    M --> N([User Reviews Insights])
+    A[Open Jira Project] --> B[Select an Issue]
+    B --> C[Open RIPPLE Issue Panel]
+    C --> D[Retrieve Issue Information]
+    D --> E[Evaluate Available Fields]
+    E --> F[Check Priority]
+    E --> G[Check Assignee]
+    E --> H[Check Resolution]
+    F --> I[Identify Potential Risk Signals]
+    G --> I
+    H --> I
+    I --> J[Generate Recommendations]
+    J --> K[Display Results in Signal Lab]
+    K --> L[User Reviews Insights]
 ```
 
-### How it works
+### Workflow Explanation
 
-1. A user opens a Jira issue.
-2. RIPPLE retrieves the available issue information.
-3. Relevant issue fields are evaluated.
-4. Heuristic rules identify potential risk indicators.
-5. Suggested actions are prepared based on detected signals.
-6. The Signal Lab displays the results inside Jira.
+1. **Issue Selection:** The user opens an issue in Jira.
+2. **Context Retrieval:** RIPPLE retrieves the available issue information.
+3. **Field Evaluation:** Relevant issue fields are processed.
+4. **Signal Detection:** Priority, assignment, and resolution are evaluated.
+5. **Recommendation Generation:** Suggested actions are produced based on detected indicators.
+6. **Insight Display:** Results are presented in the Signal Lab interface.
 
 ---
 
 ## Technical Architecture
 
+RIPPLE is developed using Atlassian Forge with a React Custom UI frontend.
+
+The Forge resolver connects the frontend with Jira functionality and retrieves issue information through the Jira REST API. The application then evaluates the available fields and presents the results.
+
 ```mermaid
 flowchart TB
-    subgraph JIRA["ATLASSIAN JIRA CLOUD"]
-        A[Jira Project]
-        B[Jira Issue]
-        C[RIPPLE Issue Panel]
+    subgraph ATL["ATLASSIAN CLOUD"]
+        A[Jira Cloud]
+        B[Jira Issue Panel]
     end
 
     subgraph RIPPLE["RIPPLE APPLICATION"]
-        D[React Custom UI]
-        E[Forge Resolver]
-        F[Issue Analysis Logic]
-        G[Signal Lab Interface]
+        C[React Custom UI]
+        D[Forge Resolver]
+        E[Issue Analysis Logic]
+        F[Risk Signal Detection]
+        G[Recommended Actions]
+        H[Signal Lab Interface]
     end
 
     A --> B
     B --> C
     C --> D
+    D <--> A
     D --> E
-    E <--> B
     E --> F
     F --> G
-    G --> D
+    G --> H
+    H --> C
 ```
 
-### Architecture components
+### Architecture Components
 
-- **Atlassian Forge:** Application hosting and Jira integration.
-- **Jira Cloud:** Provides the issue management environment.
-- **Jira REST API:** Supplies issue information.
-- **Forge Resolver:** Handles communication between the frontend and backend.
-- **React Custom UI:** Renders the application interface.
-- **JavaScript:** Implements application logic and signal evaluation.
-- **HTML and CSS:** Provide interface structure and styling.
+| Component | Responsibility |
+|---|---|
+| Jira Cloud | Provides the issue management environment |
+| Atlassian Forge | Hosts and integrates the application |
+| Jira Issue Panel | Provides the entry point inside Jira |
+| React Custom UI | Renders the frontend |
+| Forge Resolver | Handles communication with Jira functionality |
+| Jira REST API | Provides issue information |
+| JavaScript | Handles application logic and signal evaluation |
+| CSS | Controls the visual presentation |
+
+---
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Atlassian Forge | Application platform and Jira integration |
+| Jira Cloud | Issue management environment |
+| Jira REST API | Issue information retrieval |
+| React | Frontend development |
+| JavaScript | Application logic |
+| HTML | Interface structure |
+| CSS | Interface styling |
+| Node.js and npm | Development and dependency management |
 
 ---
 
@@ -162,143 +164,85 @@ Consider a Jira issue named **Payment API Failure**.
 | Issue Type | Bug |
 | Priority | Highest |
 | Assignee | Unassigned |
-| Resolution | Unresolved |
+| Status | Unresolved |
 
-RIPPLE evaluates the available fields and identifies three indicators:
+When RIPPLE evaluates this issue, it identifies:
 
-1. High-priority issue.
-2. Missing ownership.
-3. Unresolved work.
+1. A high-priority indicator.
+2. An ownership gap.
+3. An unresolved-work indicator.
 
-The Signal Lab displays these signals with recommended actions, helping the team understand which aspects need attention.
-
----
-
-## Technology Stack
-
-| Technology | Usage |
-|---|---|
-| Atlassian Forge | Application platform |
-| Jira Cloud | Integration environment |
-| Jira REST API | Issue information retrieval |
-| React | Frontend development |
-| JavaScript | Application logic |
-| HTML | Interface structure |
-| CSS | Interface styling |
-| Forge Resolver | Frontend and backend communication |
+The Signal Lab presents these signals with recommended actions, helping the team understand what may need attention.
 
 ---
 
-## Getting Started
+## Installation and Setup
+
+RIPPLE is designed for Jira Cloud.
 
 ### Prerequisites
 
-Before setting up RIPPLE, make sure you have:
+- Node.js and npm.
+- An Atlassian account.
+- Atlassian Forge CLI.
+- Access to a Jira Cloud site.
 
-- Node.js and npm installed.
-- Atlassian account with access to a Jira Cloud site.
-- Atlassian Forge CLI installed and configured.
-- Access to the RIPPLE source repository.
-
-Official resources:
-
-- [Set up Atlassian Forge](https://developer.atlassian.com/platform/forge/set-up-forge/)
-- [Forge Documentation](https://developer.atlassian.com/platform/forge/)
-- [Forge CLI Reference](https://developer.atlassian.com/platform/forge/cli-reference/)
-
-### 1. Clone the repository
+### Clone the Repository
 
 ```bash
 git clone https://github.com/pennidhiramch-boop/RIPPLE-Context-Impact-Intelligence.git
-```
-
-Navigate into the project:
-
-```bash
 cd RIPPLE-Context-Impact-Intelligence
 ```
 
-### 2. Install root dependencies
+### Install Dependencies
 
 ```bash
 npm install
-```
-
-### 3. Install frontend dependencies
-
-Navigate to the Custom UI directory:
-
-```bash
 cd static/hello-world
-```
-
-Install dependencies:
-
-```bash
 npm install
 ```
 
-### 4. Build the frontend
-
-While inside `static/hello-world`, run:
+### Build the Frontend
 
 ```bash
 npm run build
 ```
 
-This generates the production frontend assets.
+### Deploy the Forge Application
 
 Return to the project root:
 
 ```bash
 cd ../..
-```
-
-### 5. Deploy the Forge application
-
-From the project root, run:
-
-```bash
 forge deploy
-```
-
-### 6. Install the application
-
-To install RIPPLE on a Jira Cloud site, run:
-
-```bash
 forge install
 ```
 
-Follow the CLI prompts to select the appropriate Jira site and product.
-
-**Note:** An existing installation normally receives updated deployed app code without requiring another installation. Use `forge install` when installing the app on a new site.
+Complete the installation on your Jira Cloud site.
 
 ---
 
-## Testing Guide
+## Testing
 
 After installation:
 
-1. Open your Jira Software project.
-2. Navigate to an issue.
+1. Open a Jira Software project.
+2. Select any Jira issue.
 3. Locate the RIPPLE issue panel.
-4. Open the panel.
+4. Open the panel to view the analysis.
 5. Review the detected signals and recommended actions.
 
-### Recommended test scenario
+For a more complete demonstration, use an issue with:
 
-Use an issue with:
+- High or Highest priority.
+- No assigned user.
+- An unresolved status.
 
-- Priority: High or Highest.
-- Assignee: Unassigned.
-- Resolution: Unresolved.
-
-Check whether RIPPLE displays the corresponding indicators.
+Verify that the application loads the issue information and displays the corresponding signals.
 
 ---
 
-## Repository Structure
+## Project Structure
 
 ```text
 RIPPLE-Context-Impact-Intelligence/
@@ -308,7 +252,7 @@ RIPPLE-Context-Impact-Intelligence/
 ├── package-lock.json
 │
 ├── src/
-│   └── Forge backend and resolver source
+│   └── Forge application source
 │
 ├── static/
 │   └── hello-world/
@@ -317,85 +261,85 @@ RIPPLE-Context-Impact-Intelligence/
 │       │   ├── App.css
 │       │   └── index.js
 │       │
-│       ├── build/
-│       ├── package.json
-│       └── package-lock.json
+│       └── build/
 │
 └── README.md
 ```
 
 ---
 
-## Current Implementation Scope
+## Current Implementation
 
-The current RIPPLE implementation focuses on issue-level context analysis.
+The current version of RIPPLE focuses on issue-level context evaluation.
 
-Implemented capabilities include:
+Implemented functionality includes:
 
 - Jira issue panel integration.
-- Retrieval of available Jira issue information.
-- High-priority detection.
+- Dynamic issue information retrieval.
+- High-priority issue detection.
 - Unassigned issue detection.
 - Unresolved issue detection.
-- Heuristic recommendations.
+- Heuristic risk indicators.
+- Recommended actions.
 - Custom Signal Lab interface.
-- Forge deployment and installation.
+- Forge deployment and Jira installation.
 
-The current version uses heuristic indicators based on available issue fields. It does not yet establish confirmed cross-project dependencies or perform predictive impact modelling.
+**Current scope:** The implemented signals are heuristic indicators based on available Jira issue fields. RIPPLE does not yet perform confirmed cross-project dependency analysis or advanced predictive impact modelling.
 
 ---
 
-## Future Roadmap
+## Future Scope
+
+RIPPLE can be extended with more advanced project intelligence capabilities.
 
 Potential improvements include:
 
-- Cross-issue relationship analysis.
-- Project-level context intelligence.
-- Additional risk indicators.
-- More advanced prioritization.
-- Context-aware recommendations.
-- Expanded project-level visualizations.
+- **Cross-Issue Analysis:** Identify relationships between multiple Jira issues.
+- **Project-Level Intelligence:** Expand analysis beyond individual issues.
+- **Advanced Risk Detection:** Introduce additional contextual indicators.
+- **Impact Prioritization:** Help teams organize issues by potential importance.
+- **Smarter Recommendations:** Provide more context-sensitive suggested actions.
+- **Expanded Dashboards:** Present broader project-level insights.
 
 ---
 
 ## Challenges and Learning
 
-Building RIPPLE provided practical experience with Atlassian Forge and Jira integration.
+Building RIPPLE involved learning the Atlassian Forge development ecosystem and integrating a custom application into Jira.
 
-Some of the main development challenges included:
+Key challenges included:
 
-- Understanding Forge app configuration.
-- Configuring Jira issue panel modules.
-- Connecting React Custom UI with backend functionality.
-- Retrieving Jira issue information.
-- Resolving manifest validation and linting errors.
-- Deploying and testing the application.
+- Understanding Forge configuration and manifest requirements.
+- Creating a Jira issue panel.
+- Connecting the React frontend with Forge backend functionality.
+- Retrieving issue information through Jira.
+- Resolving configuration and linting errors.
+- Deploying and testing the application inside Jira Cloud.
 
-The development process helped us understand how custom applications can extend existing Atlassian workflows.
+This project provided practical experience in building applications that integrate with existing software development workflows.
 
 ---
 
-## Project Resources
+## Project Links
 
-- **Source Code:** [GitHub Repository](https://github.com/pennidhiramch-boop/RIPPLE-Context-Impact-Intelligence)
-- **Atlassian Developer Console:** [Open Console](https://developer.atlassian.com/console/)
-- **Forge Documentation:** [Official Documentation](https://developer.atlassian.com/platform/forge/)
+- **GitHub Repository:** [RIPPLE — Context Impact Intelligence](https://github.com/pennidhiramch-boop/RIPPLE-Context-Impact-Intelligence)
+- **Atlassian Forge:** [Developer Documentation](https://developer.atlassian.com/platform/forge/)
 - **Jira REST API:** [API Documentation](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro/)
 
 ---
 
-## Hackathon
+## Project Information
 
-Developed for:
+**Project:** RIPPLE — Context Impact Intelligence
 
-**Atlassian Codegeist 2026**
+**Platform:** Atlassian Forge
 
-*Build with Context. Ship with Confidence.*
+**Integration:** Jira Cloud
+
+**Hackathon:** Codegeist 2026
 
 ---
 
-<p align="center">
-  <strong>RIPPLE</strong>
-  <br/>
-  See the signals. Understand the impact. Take action.
-</p>
+**RIPPLE**
+
+*See the signals. Understand the impact. Take action.*
